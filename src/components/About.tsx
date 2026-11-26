@@ -2,27 +2,26 @@
 
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
-import { Gamepad2, Smartphone, Monitor, Tablet } from "lucide-react";
 
 export function About() {
   const services = [
     {
-      icon: Smartphone,
+      icon: "/services/mobile.webp",
       title: "Mobile Games",
       description: "Native iOS and Android games with stunning graphics and smooth gameplay."
     },
     {
-      icon: Monitor,
+      icon: "/services/desktop.webp",
       title: "Desktop Games",
       description: "PC and Mac games with immersive experiences and cutting-edge technology."
     },
     {
-      icon: Tablet,
+      icon: "/services/cross.webp",
       title: "Cross-Platform",
       description: "Games that work seamlessly across all devices and platforms."
     },
     {
-      icon: Gamepad2,
+      icon: "/services/design.webp",
       title: "Game Design",
       description: "Complete game development from concept to publishing and beyond."
     }
@@ -56,9 +55,14 @@ export function About() {
             >
               <Card className="h-full hover:shadow-lg transition-shadow duration-300 border-primary/10">
                 <CardContent className="p-6 text-center">
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <service.icon className="w-8 h-8 text-primary" />
-                  </div>
+                  <img
+                    src={service.icon}
+                    alt=""
+                    width={320}
+                    height={320}
+                    loading="lazy"
+                    className="w-32 h-32 mx-auto mb-4"
+                  />
                   <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
                   <p className="text-muted-foreground">{service.description}</p>
                 </CardContent>
