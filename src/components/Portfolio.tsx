@@ -79,6 +79,66 @@ const shotSrc = (slug: string, index: number) => `/portfolio/${slug}/${index + 1
 const isLandscape = ({ game, index }: { game: Game; index: number }) =>
   game.shots[index][0] > game.shots[index][1];
 
+/** Every screenshot fits the card width; the viewer opens on click. */
+function Screenshots({
+  game,
+  wide,
+  onOpen,
+}: {
+  game: Game;
+  wide: boolean;
+  onOpen: (index: number) => void;
+}) {
+  const landscape = isLandscape({ game, index: 0 });
+  // a half-width card has room for three portrait shots, the rest are reachable in the viewer
+  const visible = landscape || wide ? game.shots.length : 3;
+  const hidden = game.shots.length - visible;
+
+  return (
+    // flex-1 + content-center keeps the text of neighbouring cards level when media heights differ
+    <div className="flex-1 content-center px-6 pt-6">
+      <div
+        className={
+          landscape
+            ? `grid grid-cols-2 gap-3 ${wide ? "lg:grid-cols-4" : "sm:grid-cols-4"}`
+            : "flex items-start gap-2 sm:gap-3"
+        }
+      >
+        {game.shots.slice(0, visible).map(([width, height], index) => (
+          <button
+            key={index}
+            type="button"
+            onClick={() => onOpen(index)}
+            // portrait widths follow the aspect ratio, so the row ends up with one height
+            style={landscape ? undefined : { flex: `${width / height} 1 0%` }}
+            className={`relative min-w-0 overflow-hidden rounded-lg ${
+              landscape && index === 0
+                ? wide
+                  ? "col-span-full lg:col-span-2 lg:row-span-2"
+                  : "col-span-full"
+                : ""
+            }`}
+          >
+            <img
+              src={shotSrc(game.slug, index)}
+              alt={`${game.title} screenshot ${index + 1}`}
+              width={width}
+              height={height}
+              loading="lazy"
+              className="h-full w-full object-cover hover:scale-105 transition-transform duration-150"
+            />
+            {hidden > 0 && index === visible - 1 && (
+              <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/50 text-2xl font-semibold text-white">
+                +{hidden}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function StoreButtons({ game }: { game: Game }) {
   const links = [
     { url: game.googlePlayUrl, label: "Google Play", Icon: Play },
@@ -129,61 +189,45 @@ export function Portfolio() {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-8">
-          {games.map((game, gameIndex) => (
-            // min-w-0 lets the screenshot strip scroll instead of stretching the grid column
-            <Card
-              key={game.slug}
-              // with an odd number of games the first one takes a full row
-              className={`min-w-0 gap-0 overflow-hidden ${
-                gameIndex === 0 && games.length % 2 === 1 ? "lg:col-span-2" : ""
-              }`}
-            >
-              <div className="flex gap-3 overflow-x-auto snap-x scroll-px-6 px-6 pt-6">
-                {game.shots.map(([width, height], index) => (
-                  <button
-                    key={index}
-                    type="button"
-                    onClick={() => setViewer({ game, index })}
-                    className="shrink-0 snap-start overflow-hidden rounded-lg"
-                  >
-                    <img
-                      src={shotSrc(game.slug, index)}
-                      alt={`${game.title} screenshot ${index + 1}`}
-                      width={width}
-                      height={height}
-                      loading="lazy"
-                      className="h-72 w-auto max-w-none hover:scale-105 transition-transform duration-150"
-                    />
-                  </button>
-                ))}
-              </div>
+          {games.map((game, gameIndex) => {
+            // with an odd number of games the first one takes a full row
+            const wide = gameIndex === 0 && games.length % 2 === 1;
 
-              <CardContent className="p-6">
-                <div className="flex items-center gap-4 mb-4">
-                  <img
-                    src={`/portfolio/${game.slug}/icon.webp`}
-                    alt={`${game.title} icon`}
-                    width={64}
-                    height={64}
-                    className="w-16 h-16 shrink-0 rounded-2xl border shadow-sm"
-                  />
-                  <div className="min-w-0">
-                    <h3 className="text-2xl font-semibold">{game.title}</h3>
-                    <div className="text-sm text-muted-foreground">{game.genre}</div>
+            return (
+              // min-w-0 stops wide content from stretching the grid column
+              <Card
+                key={game.slug}
+                className={`min-w-0 gap-0 overflow-hidden ${wide ? "lg:col-span-2" : ""}`}
+              >
+                <Screenshots game={game} wide={wide} onOpen={(index) => setViewer({ game, index })} />
+
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-4 mb-4">
+                    <img
+                      src={`/portfolio/${game.slug}/icon.webp`}
+                      alt={`${game.title} icon`}
+                      width={64}
+                      height={64}
+                      className="w-16 h-16 shrink-0 rounded-2xl border shadow-sm"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="text-2xl font-semibold">{game.title}</h3>
+                      <div className="text-sm text-muted-foreground">{game.genre}</div>
+                    </div>
                   </div>
-                </div>
-                <p className="text-muted-foreground mb-4">{game.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {game.platforms.map((platform) => (
-                    <Badge key={platform} variant="secondary" className="text-xs">
-                      {platform}
-                    </Badge>
-                  ))}
-                </div>
-                <StoreButtons game={game} />
-              </CardContent>
-            </Card>
-          ))}
+                  <p className="text-muted-foreground mb-4">{game.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {game.platforms.map((platform) => (
+                      <Badge key={platform} variant="secondary" className="text-xs">
+                        {platform}
+                      </Badge>
+                    ))}
+                  </div>
+                  <StoreButtons game={game} />
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </div>
 

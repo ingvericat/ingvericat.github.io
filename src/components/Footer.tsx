@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Mail, MapPin, Instagram, Twitter, Linkedin } from "lucide-react";
+import { Mail, MapPin, Instagram, Twitter, Linkedin, Send } from "lucide-react";
 
 export function Footer() {
   return (
@@ -44,6 +44,16 @@ export function Footer() {
                   aria-label="Ingveri Cat on LinkedIn"
                 >
                   <Linkedin className="w-4 h-4" />
+                </a>
+              </Button>
+              <Button asChild size="sm" variant="outline" className="p-2">
+                <a
+                  href="https://t.me/ingvericat_news"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ingveri Cat on Telegram"
+                >
+                  <Send className="w-4 h-4" />
                 </a>
               </Button>
             </div>
