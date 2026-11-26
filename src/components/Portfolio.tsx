@@ -1,93 +1,78 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
-import { ExternalLink, Star } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-type Platform = "All" | "iOS" | "Android" | "Mobile" | "Desktop";
-
-interface Project {
-  id: number;
+interface Game {
+  slug: string;
   title: string;
+  genre: string;
   description: string;
-  image: string;
-  platforms: Platform[];
-  rating: number;
-  downloads: string;
+  platforms: string[];
+  /** Pixel size of each file in public/portfolio/<slug>/, in display order (1.webp, 2.webp, ...). */
+  shots: [width: number, height: number][];
 }
 
+const games: Game[] = [
+  {
+    slug: "cat-farm",
+    title: "Cat Farm",
+    genre: "Casual farming",
+    description:
+      "A cozy one-finger farm run by a hard-working cat: grow vegetables, repair the mower, process the harvest in workshops and ship orders to the city.",
+    platforms: ["iOS", "Android"],
+    shots: [[653, 1280], [450, 882], [653, 1280], [653, 1280], [450, 760]],
+  },
+  {
+    slug: "grand-taxi-adventure",
+    title: "Grand Taxi Adventure",
+    genre: "Arcade driving",
+    description:
+      "Drive a yellow cab through a neon-dusk city: pick up passengers, beat the clock, earn tips for clean rides and outrun the police.",
+    platforms: ["iOS", "Android"],
+    shots: [[1280, 720], [1280, 720], [1280, 720], [1280, 720], [1280, 720]],
+  },
+  {
+    slug: "wild-dead-shot",
+    title: "Wild Dead Shot",
+    genre: "Top-down shooter",
+    description:
+      "A Wild West action shooter: clear rooms full of bandits, collect coins and upgrade your arsenal on the way to the boss.",
+    platforms: ["iOS", "Android"],
+    shots: [[540, 850], [540, 850], [540, 850], [540, 850], [540, 850]],
+  },
+  {
+    slug: "pocket-anglers",
+    title: "Pocket Anglers",
+    genre: "Fishing simulator",
+    description:
+      "A casual 3D fishing trip across an open world with four lakes, a day and night cycle, 35 fish species and gear to upgrade.",
+    platforms: ["Android"],
+    shots: [[450, 800], [450, 800], [450, 800], [450, 800], [450, 800]],
+  },
+];
+
+const shotSrc = (slug: string, index: number) => `/portfolio/${slug}/${index + 1}.webp`;
+
+const isLandscape = ({ game, index }: { game: Game; index: number }) =>
+  game.shots[index][0] > game.shots[index][1];
+
 export function Portfolio() {
-  const [activeFilter, setActiveFilter] = useState<Platform>("All");
+  const [viewer, setViewer] = useState<{ game: Game; index: number } | null>(null);
 
-  const projects: Project[] = [
-    {
-      id: 1,
-      title: "Mystic Adventures",
-      description: "An immersive RPG adventure with stunning visuals and engaging storyline.",
-      image: "https://images.unsplash.com/photo-1663153203126-08bbadc178ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBnYW1lJTIwaW50ZXJmYWNlfGVufDF8fHx8MTc1OTg0ODQyOXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      platforms: ["iOS", "Android", "Mobile"],
-      rating: 4.8,
-      downloads: "500K+"
-    },
-    {
-      id: 2,
-      title: "Space Commander",
-      description: "Epic space battles and strategy gameplay for desktop platforms.",
-      image: "https://images.unsplash.com/photo-1585844621420-c0c2f393ab71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNrdG9wJTIwZ2FtZSUyMHNjcmVlbnNob3R8ZW58MXx8fHwxNzU5ODc1OTIwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      platforms: ["Desktop"],
-      rating: 4.6,
-      downloads: "100K+"
-    },
-    {
-      id: 3,
-      title: "Puzzle Master",
-      description: "Brain-teasing puzzles designed specifically for iOS devices.",
-      image: "https://images.unsplash.com/photo-1587573089283-f14c65841f75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpb3MlMjBnYW1lJTIwYXBwfGVufDF8fHx8MTc1OTg3NTkyMHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      platforms: ["iOS"],
-      rating: 4.9,
-      downloads: "2M+"
-    },
-    {
-      id: 4,
-      title: "Racing Legends",
-      description: "High-speed racing action optimized for Android devices.",
-      image: "https://images.unsplash.com/photo-1632230940646-87c990756dc1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhbmRyb2lkJTIwZ2FtZSUyMGludGVyZmFjZXxlbnwxfHx8fDE3NTk4NzU5MjB8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      platforms: ["Android"],
-      rating: 4.7,
-      downloads: "1.5M+"
-    },
-    {
-      id: 5,
-      title: "Fantasy Kingdom",
-      description: "Build and manage your own fantasy kingdom across all mobile platforms.",
-      image: "https://images.unsplash.com/photo-1663153203126-08bbadc178ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBnYW1lJTIwaW50ZXJmYWNlfGVufDF8fHx8MTc1OTg0ODQyOXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      platforms: ["iOS", "Android", "Mobile"],
-      rating: 4.5,
-      downloads: "800K+"
-    },
-    {
-      id: 6,
-      title: "Code Breaker",
-      description: "A challenging puzzle game that tests your logic and reasoning skills.",
-      image: "https://images.unsplash.com/photo-1585844621420-c0c2f393ab71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNrdG9wJTIwZ2FtZSUyMHNjcmVlbnNob3R8ZW58MXx8fHwxNzU5ODc1OTIwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      platforms: ["Desktop"],
-      rating: 4.4,
-      downloads: "250K+"
-    }
-  ];
-
-  const filters: Platform[] = ["All", "iOS", "Android", "Mobile", "Desktop"];
-
-  const filteredProjects = activeFilter === "All" 
-    ? projects 
-    : projects.filter(project => project.platforms.includes(activeFilter));
+  const step = (delta: number) =>
+    setViewer((current) => {
+      if (!current) return current;
+      const count = current.game.shots.length;
+      return { ...current, index: (current.index + delta + count) % count };
+    });
 
   return (
-    <section id="portfolio" className="py-20">
+    <section id="portfolio" className="scroll-mt-6 sm:scroll-mt-0 py-20">
       <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -97,96 +82,94 @@ export function Portfolio() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl font-bold mb-6">Our Gaming Portfolio</h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Explore our collection of successful games across different platforms. 
-            Each project represents our commitment to quality and innovation.
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            Games we are building. Tap any screenshot to take a closer look.
           </p>
-
-          {/* Filter buttons */}
-          <div className="flex flex-wrap justify-center gap-3">
-            {filters.map((filter) => (
-              <Button
-                key={filter}
-                variant={activeFilter === filter ? "default" : "outline"}
-                onClick={() => setActiveFilter(filter)}
-                className={activeFilter === filter ? "bg-primary hover:bg-primary-hover" : ""}
-              >
-                {filter}
-              </Button>
-            ))}
-          </div>
         </motion.div>
 
-        {/* Projects grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence>
-            {filteredProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.15, delay: index * 0.03 }}
-              >
-                <Card className="h-full hover:shadow-xl transition-all duration-150 group overflow-hidden">
-                  <div className="relative overflow-hidden">
-                    <ImageWithFallback
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-150"
+        <div className="grid lg:grid-cols-2 gap-8">
+          {games.map((game) => (
+            // min-w-0 lets the screenshot strip scroll instead of stretching the grid column
+            <Card key={game.slug} className="min-w-0 gap-0 overflow-hidden">
+              <div className="flex gap-3 overflow-x-auto snap-x scroll-px-6 px-6 pt-6">
+                {game.shots.map(([width, height], index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => setViewer({ game, index })}
+                    className="shrink-0 snap-start overflow-hidden rounded-lg"
+                  >
+                    <img
+                      src={shotSrc(game.slug, index)}
+                      alt={`${game.title} screenshot ${index + 1}`}
+                      width={width}
+                      height={height}
+                      loading="lazy"
+                      className="h-72 w-auto max-w-none hover:scale-105 transition-transform duration-150"
                     />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex items-center justify-center">
-                      <Button size="sm" variant="secondary" className="backdrop-blur-sm">
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        View Project
-                      </Button>
-                    </div>
-                  </div>
-                  
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between mb-3">
-                      <h3 className="text-xl font-semibold">{project.title}</h3>
-                      <div className="flex items-center text-sm text-muted-foreground">
-                        <Star className="w-4 h-4 fill-yellow-400 text-yellow-400 mr-1" />
-                        {project.rating}
-                      </div>
-                    </div>
-                    
-                    <p className="text-muted-foreground mb-4 line-clamp-2">
-                      {project.description}
-                    </p>
-                    
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {project.platforms.map((platform) => (
-                        <Badge key={platform} variant="secondary" className="text-xs">
-                          {platform}
-                        </Badge>
-                      ))}
-                    </div>
-                    
-                    <div className="text-sm text-muted-foreground">
-                      {project.downloads} downloads
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+                  </button>
+                ))}
+              </div>
 
-        {filteredProjects.length === 0 && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-12"
-          >
-            <p className="text-xl text-muted-foreground">
-              No projects found for the selected platform.
-            </p>
-          </motion.div>
-        )}
+              <CardContent className="p-6">
+                <div className="flex items-center gap-4 mb-4">
+                  <img
+                    src={`/portfolio/${game.slug}/icon.webp`}
+                    alt={`${game.title} icon`}
+                    width={64}
+                    height={64}
+                    className="w-16 h-16 shrink-0 rounded-2xl border shadow-sm"
+                  />
+                  <div className="min-w-0">
+                    <h3 className="text-2xl font-semibold">{game.title}</h3>
+                    <div className="text-sm text-muted-foreground">{game.genre}</div>
+                  </div>
+                </div>
+                <p className="text-muted-foreground mb-4">{game.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {game.platforms.map((platform) => (
+                    <Badge key={platform} variant="secondary" className="text-xs">
+                      {platform}
+                    </Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
+
+      <Dialog open={viewer !== null} onOpenChange={(open) => !open && setViewer(null)}>
+        {viewer && (
+          <DialogContent
+            aria-describedby={undefined}
+            // portrait shots get a narrow window, landscape shots a wide one
+            className={`p-4 ${isLandscape(viewer) ? "sm:max-w-5xl" : "sm:max-w-md"}`}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowLeft") step(-1);
+              if (event.key === "ArrowRight") step(1);
+            }}
+          >
+            <DialogTitle className="pr-8">{viewer.game.title}</DialogTitle>
+            <img
+              src={shotSrc(viewer.game.slug, viewer.index)}
+              alt={`${viewer.game.title} screenshot ${viewer.index + 1}`}
+              className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-lg"
+            />
+            <div className="flex items-center justify-center gap-6">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot" className="p-2">
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <span className="text-sm text-muted-foreground">
+                {viewer.index + 1} / {viewer.game.shots.length}
+              </span>
+              <button type="button" onClick={() => step(1)} aria-label="Next screenshot" className="p-2">
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+          </DialogContent>
+        )}
+      </Dialog>
     </section>
   );
 }

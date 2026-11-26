@@ -3,9 +3,9 @@ import { Button } from "@/components/ui/button";
 export function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
+      <div className="container mx-auto px-6 py-3 sm:py-4">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
             <div className="relative w-10 h-10">
               <svg width="40" height="40" viewBox="0 0 40 40" fill="none" className="absolute inset-0">
                 {/* Cat ears */}
@@ -26,7 +26,7 @@ export function Header() {
             <span className="font-bold text-xl">Ingveri Cat</span>
           </div>
           
-          <nav className="flex items-center space-x-8">
+          <nav className="flex items-center gap-5 sm:gap-8">
             <a href="#home" className="text-muted-foreground hover:text-foreground transition-colors">
               Home
             </a>

@@ -7,14 +7,15 @@ export function Hero() {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-background to-accent">
 
-      <div className="container mx-auto px-6 py-20 relative z-10">
+      <div className="container mx-auto px-6 pt-32 pb-20 sm:pt-20 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
+            className="min-w-0"
           >
-            <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
               Crafting <span className="text-primary">Extraordinary</span> Gaming Experiences
             </h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
@@ -38,13 +39,12 @@ export function Hero() {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex justify-center"
+            className="flex justify-center min-w-0"
           >
             {/* Animated Cat SVG */}
-            <div className="relative">
+            <div className="relative w-full max-w-[400px]">
               <motion.svg
-                width="400"
-                height="400"
+                className="w-full h-auto"
                 viewBox="0 0 400 400"
                 fill="none"
                 animate={{ 
