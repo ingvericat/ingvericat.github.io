@@ -4,8 +4,9 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Apple, ChevronLeft, ChevronRight, Globe, Play } from "lucide-react";
 
 interface Game {
   slug: string;
@@ -13,11 +14,26 @@ interface Game {
   genre: string;
   description: string;
   platforms: string[];
+  /** Store pages and the browser version; add a link only once the page is live. */
+  googlePlayUrl?: string;
+  appStoreUrl?: string;
+  webUrl?: string;
   /** Pixel size of each file in public/portfolio/<slug>/, in display order (1.webp, 2.webp, ...). */
   shots: [width: number, height: number][];
 }
 
 const games: Game[] = [
+  {
+    slug: "critterix",
+    title: "Critterix: Monster Survival",
+    genre: "Action roguelite",
+    description:
+      "Survive endless monster hordes in a 3D arena: pick a hero, level up, combine upgrades, unleash epic ultimates and bring down giant bosses.",
+    platforms: ["Android", "Web"],
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.ingvericat.critterix",
+    webUrl: "https://playgama.ai/play/minssonu2nqduo",
+    shots: [[1280, 720], [1280, 720], [1280, 720], [1280, 720], [1280, 720]],
+  },
   {
     slug: "cat-farm",
     title: "Cat Farm",
@@ -43,6 +59,8 @@ const games: Game[] = [
     description:
       "A Wild West action shooter: clear rooms full of bandits, collect coins and upgrade your arsenal on the way to the boss.",
     platforms: ["iOS", "Android"],
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.mzukku.wilddeadshot",
+    appStoreUrl: "https://apps.apple.com/app/id6761997848",
     shots: [[540, 850], [540, 850], [540, 850], [540, 850], [540, 850]],
   },
   {
@@ -60,6 +78,29 @@ const shotSrc = (slug: string, index: number) => `/portfolio/${slug}/${index + 1
 
 const isLandscape = ({ game, index }: { game: Game; index: number }) =>
   game.shots[index][0] > game.shots[index][1];
+
+function StoreButtons({ game }: { game: Game }) {
+  const links = [
+    { url: game.googlePlayUrl, label: "Google Play", Icon: Play },
+    { url: game.appStoreUrl, label: "App Store", Icon: Apple },
+    { url: game.webUrl, label: "Play in browser", Icon: Globe },
+  ].filter((link) => link.url);
+
+  if (links.length === 0) return null;
+
+  return (
+    <div className="flex flex-wrap gap-3 mt-4">
+      {links.map(({ url, label, Icon }) => (
+        <Button key={label} asChild size="sm" className="bg-primary hover:bg-primary-hover">
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            <Icon className="w-4 h-4" />
+            {label}
+          </a>
+        </Button>
+      ))}
+    </div>
+  );
+}
 
 export function Portfolio() {
   const [viewer, setViewer] = useState<{ game: Game; index: number } | null>(null);
@@ -88,9 +129,15 @@ export function Portfolio() {
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-8">
-          {games.map((game) => (
+          {games.map((game, gameIndex) => (
             // min-w-0 lets the screenshot strip scroll instead of stretching the grid column
-            <Card key={game.slug} className="min-w-0 gap-0 overflow-hidden">
+            <Card
+              key={game.slug}
+              // with an odd number of games the first one takes a full row
+              className={`min-w-0 gap-0 overflow-hidden ${
+                gameIndex === 0 && games.length % 2 === 1 ? "lg:col-span-2" : ""
+              }`}
+            >
               <div className="flex gap-3 overflow-x-auto snap-x scroll-px-6 px-6 pt-6">
                 {game.shots.map(([width, height], index) => (
                   <button
@@ -133,6 +180,7 @@ export function Portfolio() {
                     </Badge>
                   ))}
                 </div>
+                <StoreButtons game={game} />
               </CardContent>
             </Card>
           ))}

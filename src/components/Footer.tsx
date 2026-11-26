@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Mail, MapPin, Github, Twitter, Linkedin } from "lucide-react";
+import { Mail, MapPin, Instagram, Twitter, Linkedin } from "lucide-react";
 
 export function Footer() {
   return (
@@ -16,11 +16,25 @@ export function Footer() {
               Crafting extraordinary gaming experiences across all platforms with passion and innovation.
             </p>
             <div className="flex gap-3">
-              <Button size="sm" variant="outline" className="p-2">
-                <Github className="w-4 h-4" />
+              <Button asChild size="sm" variant="outline" className="p-2">
+                <a
+                  href="https://www.instagram.com/ingvericat/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ingveri Cat on Instagram"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
               </Button>
-              <Button size="sm" variant="outline" className="p-2">
-                <Twitter className="w-4 h-4" />
+              <Button asChild size="sm" variant="outline" className="p-2">
+                <a
+                  href="https://x.com/ingvericat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ingveri Cat on X"
+                >
+                  <Twitter className="w-4 h-4" />
+                </a>
               </Button>
               <Button asChild size="sm" variant="outline" className="p-2">
                 <a
