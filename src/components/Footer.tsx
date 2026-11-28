@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Mail, MapPin, Instagram, Twitter, Linkedin, Send } from "lucide-react";
 
@@ -63,10 +64,10 @@ export function Footer() {
           <div>
             <h3 className="font-semibold mb-4">Quick Links</h3>
             <ul className="flex flex-col gap-2 text-muted-foreground">
-              <li><a href="#home" className="hover:text-foreground transition-colors">Home</a></li>
-              <li><a href="#about" className="hover:text-foreground transition-colors">About</a></li>
-              <li><a href="#portfolio" className="hover:text-foreground transition-colors">Portfolio</a></li>
-              <li><a href="/careers" className="hover:text-foreground transition-colors">Careers</a></li>
+              <li><Link href="/#home" className="hover:text-foreground transition-colors">Home</Link></li>
+              <li><Link href="/#about" className="hover:text-foreground transition-colors">About</Link></li>
+              <li><Link href="/#portfolio" className="hover:text-foreground transition-colors">Portfolio</Link></li>
+              <li><Link href="/careers" className="hover:text-foreground transition-colors">Careers</Link></li>
             </ul>
           </div>
 
@@ -92,9 +93,9 @@ export function Footer() {
             © 2024 Ingveri Cat. All rights reserved.
           </p>
           <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
-            <a href="/privacy-policy" className="hover:text-foreground transition-colors">Privacy Policy</a>
-            <a href="/terms-of-service" className="hover:text-foreground transition-colors">Terms of Service</a>
-            <a href="/cookie-policy" className="hover:text-foreground transition-colors">Cookie Policy</a>
+            <Link href="/privacy-policy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="hover:text-foreground transition-colors">Terms of Service</Link>
+            <Link href="/cookie-policy" className="hover:text-foreground transition-colors">Cookie Policy</Link>
           </div>
         </div>
       </div>
