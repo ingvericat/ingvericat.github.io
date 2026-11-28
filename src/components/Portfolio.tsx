@@ -35,15 +35,6 @@ const games: Game[] = [
     shots: [[1280, 720], [1280, 720], [1280, 720], [1280, 720], [1280, 720]],
   },
   {
-    slug: "cat-farm",
-    title: "Cat Farm",
-    genre: "Casual farming",
-    description:
-      "A cozy one-finger farm run by a hard-working cat: grow vegetables, repair the mower, process the harvest in workshops and ship orders to the city.",
-    platforms: ["iOS", "Android"],
-    shots: [[653, 1280], [450, 882], [653, 1280], [653, 1280], [450, 760]],
-  },
-  {
     slug: "grand-taxi-adventure",
     title: "Grand Taxi Adventure",
     genre: "Arcade driving",
@@ -51,6 +42,15 @@ const games: Game[] = [
       "Drive a yellow cab through a neon-dusk city: pick up passengers, beat the clock, earn tips for clean rides and outrun the police.",
     platforms: ["iOS", "Android"],
     shots: [[1280, 720], [1280, 720], [1280, 720], [1280, 720], [1280, 720]],
+  },
+  {
+    slug: "cat-farm",
+    title: "Cat Farm",
+    genre: "Casual farming",
+    description:
+      "A cozy one-finger farm run by a hard-working cat: grow vegetables, repair the mower, process the harvest in workshops and ship orders to the city.",
+    platforms: ["iOS", "Android"],
+    shots: [[653, 1280], [450, 882], [653, 1280], [653, 1280], [450, 760]],
   },
   {
     slug: "wild-dead-shot",
@@ -62,6 +62,17 @@ const games: Game[] = [
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.mzukku.wilddeadshot",
     appStoreUrl: "https://apps.apple.com/app/id6761997848",
     shots: [[540, 850], [540, 850], [540, 850], [540, 850], [540, 850]],
+  },
+  {
+    slug: "bus-simulator",
+    title: "Bus Simulator",
+    genre: "Driving simulator",
+    description:
+      "Take the wheel of a coach bus: pick up passengers on city tours, handle winding off-road routes and tight parking challenges, then customise your ride.",
+    platforms: ["iOS", "Android"],
+    googlePlayUrl: "https://play.google.com/store/apps/details?id=com.jb.bus.simulator.game",
+    appStoreUrl: "https://apps.apple.com/app/id1606493379",
+    shots: [[1280, 720], [1280, 720], [1280, 720], [1280, 720], [1280, 720]],
   },
   {
     slug: "pocket-anglers",
