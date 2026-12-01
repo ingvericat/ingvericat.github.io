@@ -1,3 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "Cookie Policy",
+  "Learn which types of cookies the Ingveri Cat website uses and how to manage your browser preferences.",
+  "/cookie-policy/",
+);
+
 import React from 'react';
 
 export default function CookiePolicy() {

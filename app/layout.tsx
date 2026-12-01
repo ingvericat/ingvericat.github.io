@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
+import { siteName, siteUrl } from '@/lib/seo'
 
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Game Development Landing Page',
-  description: 'Professional game development services and portfolio',
+  metadataBase: siteUrl,
+  title: { default: siteName, template: '%s | Ingveri Cat' },
 }
 
 export default function RootLayout({

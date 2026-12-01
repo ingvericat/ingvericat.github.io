@@ -1,3 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "Terms of Service",
+  "Read the terms that apply when you use the Ingveri Cat website and game development services.",
+  "/terms-of-service/",
+);
+
 import React from 'react';
 
 export default function TermsOfService() {

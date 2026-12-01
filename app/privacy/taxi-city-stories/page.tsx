@@ -1,14 +1,15 @@
-import type { Metadata } from 'next';
-import React from 'react';
+import type { ReactNode } from "react";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: 'Taxi City Stories — Privacy Policy',
-  description: 'Privacy policy of the Taxi City Stories mobile game',
-};
+export const metadata = pageMetadata(
+  "Taxi City Stories Privacy Policy",
+  "Learn how Taxi City Stories handles player data and how to contact Ingveri Cat with privacy questions.",
+  "/privacy/taxi-city-stories/",
+);
 
 const link = 'text-blue-600 hover:underline';
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-8">
       <h2 className="text-2xl font-semibold mb-4 text-gray-800">{title}</h2>
