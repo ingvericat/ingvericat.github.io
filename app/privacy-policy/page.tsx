@@ -1,3 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(
+  "Privacy Policy",
+  "Learn how Ingveri Cat collects, uses and protects personal information when you use its website and services.",
+  "/privacy-policy/",
+);
+
 import React from 'react';
 
 export default function PrivacyPolicy() {

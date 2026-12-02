@@ -9,16 +9,16 @@ export function Hero() {
       <div className="container mx-auto px-6 pt-32 pb-8 sm:pt-24 lg:pb-56 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             className="min-w-0"
           >
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              Crafting <span className="text-primary">Extraordinary</span> Gaming Experiences
+              <span className="text-primary">Game Development</span> for Mobile &amp; Desktop
             </h1>
             <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Welcome to Ingveri Cat, where creativity meets technology. We develop stunning games for iOS, Android, Mobile, and Desktop platforms.
+              Ingveri Cat develops games for iOS, Android, PC and Mac. Explore our portfolio or get in touch about your project.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a href="#portfolio">
@@ -35,7 +35,7 @@ export function Hero() {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="flex justify-center lg:justify-start min-w-0"

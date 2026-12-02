@@ -1,5 +1,6 @@
 export interface Game {
   slug: string;
+  seoTitle?: string;
   title: string;
   genre: string;
   description: string;
@@ -10,8 +11,8 @@ export interface Game {
   googlePlayUrl?: string;
   appStoreUrl?: string;
   webUrl?: string;
-  /** Pixel size of each file in public/portfolio/<slug>/, in display order (1.webp, 2.webp, ...). */
-  shots: [width: number, height: number][];
+  /** Dimensions and description of each file in public/portfolio/<slug>/, in display order (1.webp, 2.webp, ...). */
+  shots: [width: number, height: number, alt: string][];
 }
 
 export const games: Game[] = [
@@ -28,14 +29,22 @@ export const games: Game[] = [
       "5 locations and a giant boss at the end of every run",
       "Permanent upgrades, short runs and offline play",
     ],
-    platforms: ["Android", "Web"],
+    platforms: ["iOS", "Android", "Web"],
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.ingvericat.critterix",
+    appStoreUrl: "https://apps.apple.com/app/critterix-monster-survival/id6830351369",
     webUrl: "https://playgama.ai/play/minssonu2nqduo",
-    shots: [[1280, 720], [1280, 720], [1280, 720], [1280, 720], [1280, 720]],
+    shots: [
+      [1280, 720, "A hero surrounded by monsters in a grassy arena"],
+      [1280, 720, "A hero unleashing a circular attack in a snowy arena"],
+      [1280, 720, "A hero fighting a giant boss in a grassy arena"],
+      [1280, 720, "Monsters closing in on heroes in a desert arena"],
+      [1280, 720, "Hero selection screen showing Pyrokin"],
+    ],
   },
   {
     slug: "grand-taxi-adventure",
     title: "Grand Taxi Adventure",
+    seoTitle: "Grand Taxi Adventure – Arcade Taxi Game",
     genre: "Arcade driving",
     description:
       "Drive a yellow cab through a neon-dusk city: pick up passengers, beat the clock, earn tips for clean rides and outrun the police.",
@@ -47,11 +56,18 @@ export const games: Game[] = [
       "Cruise the coast and drive right onto the beach",
     ],
     platforms: ["iOS", "Android"],
-    shots: [[1280, 720], [1280, 720], [1280, 720], [1280, 720], [1280, 720]],
+    shots: [
+      [1280, 720, "A yellow cab picking up a fare in the city at dusk"],
+      [1280, 720, "A yellow cab driving through an intersection during a police chase"],
+      [1280, 720, "A yellow cab driving along the beach"],
+      [1280, 720, "A ride summary with the fare and tip"],
+      [1280, 720, "The Grand Taxi Adventure title screen"],
+    ],
   },
   {
     slug: "cat-farm",
     title: "Cat Farm",
+    seoTitle: "Cat Farm – Cozy Farming Game",
     genre: "Casual farming",
     description:
       "A cozy one-finger farm run by a hard-working cat: grow vegetables, repair the mower, process the harvest in workshops and ship orders to the city.",
@@ -63,11 +79,18 @@ export const games: Game[] = [
       "Repair the mower and take it for a drive",
     ],
     platforms: ["iOS", "Android"],
-    shots: [[653, 1280], [450, 882], [653, 1280], [653, 1280], [450, 760]],
+    shots: [
+      [653, 1280, "A cat tending rows of vegetables beside a wooden cottage"],
+      [450, 882, "A vegetable plot and a workshop beside a pond"],
+      [653, 1280, "A cat working among rows of crops"],
+      [653, 1280, "A vegetable garden next to a wooden cottage"],
+      [450, 760, "A list of farm orders"],
+    ],
   },
   {
     slug: "wild-dead-shot",
     title: "Wild Dead Shot",
+    seoTitle: "Wild Dead Shot – Wild West Shooter",
     genre: "Top-down shooter",
     description:
       "A Wild West action shooter: clear rooms full of bandits, collect coins and upgrade your arsenal on the way to the boss.",
@@ -80,11 +103,18 @@ export const games: Game[] = [
     platforms: ["iOS", "Android"],
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.mzukku.wilddeadshot",
     appStoreUrl: "https://apps.apple.com/app/id6761997848",
-    shots: [[540, 850], [540, 850], [540, 850], [540, 850], [540, 850]],
+    shots: [
+      [540, 850, "A gunslinger standing on the character selection screen"],
+      [540, 850, "A gunslinger approaching a group of enemies in a desert town"],
+      [540, 850, "A shootout among fences and wooden buildings"],
+      [540, 850, "A gunslinger fighting enemies beside the canyon wall"],
+      [540, 850, "Weapon options on the gunslinger loadout screen"],
+    ],
   },
   {
     slug: "bus-simulator",
     title: "Bus Simulator",
+    seoTitle: "Bus Simulator – City Bus Driving Game",
     genre: "Driving simulator",
     description:
       "Take the wheel of a coach bus: pick up passengers on city tours, handle winding off-road routes and tight parking challenges, then customise your ride.",
@@ -98,11 +128,18 @@ export const games: Game[] = [
     platforms: ["iOS", "Android"],
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.jb.bus.simulator.game",
     appStoreUrl: "https://apps.apple.com/app/id1606493379",
-    shots: [[1280, 720], [1280, 720], [1280, 720], [1280, 720], [1280, 720]],
+    shots: [
+      [1280, 720, "A coach bus driving along a winding hillside road"],
+      [1280, 720, "A coach bus approaching a checkpoint at a city intersection"],
+      [1280, 720, "A coach bus weaving through a course of traffic barriers"],
+      [1280, 720, "A coach bus approaching an illuminated checkpoint at night"],
+      [1280, 720, "A coach bus driving along a city road at night"],
+    ],
   },
   {
     slug: "pocket-anglers",
     title: "Pocket Anglers",
+    seoTitle: "Pocket Anglers – 3D Fishing Game",
     genre: "Fishing simulator",
     description:
       "A casual 3D fishing trip across an open world with four lakes, a day and night cycle, 35 fish species and gear to upgrade.",
@@ -114,10 +151,17 @@ export const games: Game[] = [
       "A fish log that keeps your records",
     ],
     platforms: ["Android"],
-    shots: [[450, 800], [450, 800], [450, 800], [450, 800], [450, 800]],
+    shots: [
+      [450, 800, "An angler casting from a dock"],
+      [450, 800, "A bite alert as a fish takes the bait"],
+      [450, 800, "A catch card showing a newly landed fish"],
+      [450, 800, "An angler walking along a sandy shore"],
+      [450, 800, "A map showing the fishing lakes"],
+    ],
   },
 ];
 
-export const shotSrc = (slug: string, index: number) => `/portfolio/${slug}/${index + 1}.webp`;
+export const shotSrc = (slug: string, index: number, width?: 400) =>
+  `/portfolio/${slug}/${index + 1}${width ? `-${width}` : ""}.webp`;
 
 export const isLandscape = (game: Game, index = 0) => game.shots[index][0] > game.shots[index][1];

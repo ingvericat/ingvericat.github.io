@@ -67,7 +67,7 @@ export function Footer() {
               <li><Link href="/#home" className="hover:text-foreground transition-colors">Home</Link></li>
               <li><Link href="/#about" className="hover:text-foreground transition-colors">About</Link></li>
               <li><Link href="/#portfolio" className="hover:text-foreground transition-colors">Portfolio</Link></li>
-              <li><Link href="/careers" className="hover:text-foreground transition-colors">Careers</Link></li>
+              <li><Link href="/careers/" className="hover:text-foreground transition-colors">Careers</Link></li>
             </ul>
           </div>
 
@@ -93,9 +93,9 @@ export function Footer() {
             © 2024 Ingveri Cat. All rights reserved.
           </p>
           <div className="flex flex-wrap justify-center gap-6 text-sm text-muted-foreground">
-            <Link href="/privacy-policy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
-            <Link href="/terms-of-service" className="hover:text-foreground transition-colors">Terms of Service</Link>
-            <Link href="/cookie-policy" className="hover:text-foreground transition-colors">Cookie Policy</Link>
+            <Link href="/privacy-policy/" className="hover:text-foreground transition-colors">Privacy Policy</Link>
+            <Link href="/terms-of-service/" className="hover:text-foreground transition-colors">Terms of Service</Link>
+            <Link href="/cookie-policy/" className="hover:text-foreground transition-colors">Cookie Policy</Link>
           </div>
         </div>
       </div>

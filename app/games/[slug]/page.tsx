@@ -7,7 +7,8 @@ import { Footer } from "@/components/Footer";
 import { GameGallery } from "@/components/GameGallery";
 import { StoreButtons } from "@/components/StoreButtons";
 import { Badge } from "@/components/ui/badge";
-import { games, shotSrc } from "@/data/games";
+import { games } from "@/data/games";
+import { pageMetadata, siteName } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,13 +24,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = games.find((item) => item.slug === slug);
   if (!game) return {};
 
-  const title = `${game.title} | Ingveri Cat`;
+  const path = `/games/${slug}/`;
+  const title = game.seoTitle ?? game.title;
+  const socialTitle = `${title} | ${siteName}`;
+  const description = game.description;
+  const image = { url: `/og/${slug}.webp`, width: 1200, height: 630, alt: game.shots[0][2] };
+
   return {
-    metadataBase: new URL("https://ingvericat.com"),
-    title,
-    description: game.description,
-    alternates: { canonical: `/games/${slug}/` },
-    openGraph: { title, description: game.description, images: [shotSrc(slug, 0)] },
+    ...pageMetadata(title, description, path),
+    openGraph: { type: "website", siteName, url: path, title: socialTitle, description, images: [image] },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images: [image] },
   };
 }
 

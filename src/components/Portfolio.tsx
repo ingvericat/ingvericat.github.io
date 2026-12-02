@@ -23,12 +23,14 @@ function Screenshots({ game }: { game: Game }) {
         landscape ? "grid-cols-2 grid-rows-2" : "grid-cols-3 grid-rows-1"
       }`}
     >
-      {game.shots.slice(0, visible).map(([width, height], index) => (
+      {game.shots.slice(0, visible).map(([width, height, alt], index) => (
         <div key={index} className="relative min-h-0 min-w-0 overflow-hidden rounded-lg">
           {/* absolute: the file's own size must not stretch the grid cell */}
           <img
             src={shotSrc(game.slug, index)}
-            alt={`${game.title} screenshot ${index + 1}`}
+            srcSet={width > 400 ? `${shotSrc(game.slug, index, 400)} 400w, ${shotSrc(game.slug, index)} ${width}w` : undefined}
+            sizes={landscape ? "(min-width: 1024px) 340px, 45vw" : "(min-width: 1024px) 225px, 30vw"}
+            alt={alt}
             width={width}
             height={height}
             loading="lazy"

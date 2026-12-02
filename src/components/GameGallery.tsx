@@ -21,7 +21,7 @@ export function GameGallery({ game }: { game: Game }) {
           landscape ? "sm:grid-cols-2" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
         }`}
       >
-        {game.shots.map(([width, height], index) => (
+        {game.shots.map(([width, height, alt], index) => (
           <button
             key={index}
             type="button"
@@ -35,7 +35,11 @@ export function GameGallery({ game }: { game: Game }) {
           >
             <img
               src={shotSrc(game.slug, index)}
-              alt={`${game.title} screenshot ${index + 1}`}
+              srcSet={width > 400 ? `${shotSrc(game.slug, index, 400)} 400w, ${shotSrc(game.slug, index)} ${width}w` : undefined}
+              sizes={landscape && index === 0 && count % 2 === 1
+                ? "(min-width: 1024px) 975px, 90vw"
+                : "(min-width: 1024px) 460px, 45vw"}
+              alt={alt}
               width={width}
               height={height}
               loading="lazy"
@@ -59,7 +63,7 @@ export function GameGallery({ game }: { game: Game }) {
             <DialogTitle className="pr-8">{game.title}</DialogTitle>
             <img
               src={shotSrc(game.slug, viewer)}
-              alt={`${game.title} screenshot ${viewer + 1}`}
+              alt={game.shots[viewer][2]}
               className="mx-auto h-auto max-h-[75vh] w-auto max-w-full rounded-lg"
             />
             <div className="flex items-center justify-center gap-6">
