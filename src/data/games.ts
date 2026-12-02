@@ -29,8 +29,9 @@ export const games: Game[] = [
       "5 locations and a giant boss at the end of every run",
       "Permanent upgrades, short runs and offline play",
     ],
-    platforms: ["Android", "Web"],
+    platforms: ["iOS", "Android", "Web"],
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.ingvericat.critterix",
+    appStoreUrl: "https://apps.apple.com/app/critterix-monster-survival/id6830351369",
     webUrl: "https://playgama.ai/play/minssonu2nqduo",
     shots: [
       [1280, 720, "A hero surrounded by monsters in a grassy arena"],
