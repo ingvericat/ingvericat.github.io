@@ -100,9 +100,10 @@ export const games: Game[] = [
       "Upgrade weapons and unlock new heroes",
       "Chests, coins and experience to collect",
     ],
-    platforms: ["iOS", "Android"],
+    platforms: ["iOS", "Android", "Web"],
     googlePlayUrl: "https://play.google.com/store/apps/details?id=com.mzukku.wilddeadshot",
     appStoreUrl: "https://apps.apple.com/app/id6761997848",
+    webUrl: "https://playgama.ai/play/z5llkvhxuv36la",
     shots: [
       [540, 850, "A gunslinger standing on the character selection screen"],
       [540, 850, "A gunslinger approaching a group of enemies in a desert town"],
